@@ -22,10 +22,18 @@ server.tool(
     limit: z.number().optional().default(20).describe('Max results'),
   },
   async ({ query, limit }) => {
-    const results = await searchPerfumes(browser, { query, limit });
-    return {
-      content: [{ type: 'text' as const, text: JSON.stringify(results, null, 2) }],
-    };
+    try {
+      const results = await searchPerfumes(browser, { query, limit });
+      return {
+        content: [{ type: 'text' as const, text: JSON.stringify(results, null, 2) }],
+      };
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : String(e);
+      return {
+        content: [{ type: 'text' as const, text: `Error: ${message}` }],
+        isError: true,
+      };
+    }
   },
 );
 
@@ -38,10 +46,18 @@ server.tool(
     name: z.string().optional().describe('Perfume name (used with brand)'),
   },
   async ({ url, brand, name }) => {
-    const details = await getDetails(browser, { url, brand, name });
-    return {
-      content: [{ type: 'text' as const, text: JSON.stringify(details, null, 2) }],
-    };
+    try {
+      const details = await getDetails(browser, { url, brand, name });
+      return {
+        content: [{ type: 'text' as const, text: JSON.stringify(details, null, 2) }],
+      };
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : String(e);
+      return {
+        content: [{ type: 'text' as const, text: `Error: ${message}` }],
+        isError: true,
+      };
+    }
   },
 );
 
@@ -64,16 +80,24 @@ server.tool(
       .describe('Edition type filter'),
   },
   async ({ gender, page, limit, production, edition }) => {
-    const results = await getRankings(browser, {
-      gender,
-      page,
-      limit,
-      production,
-      edition,
-    });
-    return {
-      content: [{ type: 'text' as const, text: JSON.stringify(results, null, 2) }],
-    };
+    try {
+      const results = await getRankings(browser, {
+        gender,
+        page,
+        limit,
+        production,
+        edition,
+      });
+      return {
+        content: [{ type: 'text' as const, text: JSON.stringify(results, null, 2) }],
+      };
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : String(e);
+      return {
+        content: [{ type: 'text' as const, text: `Error: ${message}` }],
+        isError: true,
+      };
+    }
   },
 );
 
@@ -86,10 +110,18 @@ server.tool(
     name: z.string().optional().describe('Perfume name (used with brand)'),
   },
   async ({ url, brand, name }) => {
-    const similar = await getSimilar(browser, { url, brand, name });
-    return {
-      content: [{ type: 'text' as const, text: JSON.stringify(similar, null, 2) }],
-    };
+    try {
+      const similar = await getSimilar(browser, { url, brand, name });
+      return {
+        content: [{ type: 'text' as const, text: JSON.stringify(similar, null, 2) }],
+      };
+    } catch (e: unknown) {
+      const message = e instanceof Error ? e.message : String(e);
+      return {
+        content: [{ type: 'text' as const, text: `Error: ${message}` }],
+        isError: true,
+      };
+    }
   },
 );
 

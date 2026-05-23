@@ -44,6 +44,7 @@ export async function getRankings(
 
   const html = await browser.getPageContent(url);
   const $ = cheerio.load(html);
+  // limit is a post-extraction filter; rank reflects true Parfumo page position
   const searchResults = extractSearchResults($, limit);
   const baseRank = (page - 1) * ITEMS_PER_PAGE;
 

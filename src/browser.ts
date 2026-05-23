@@ -1,4 +1,4 @@
-import { chromium, Browser, Page } from 'playwright';
+import { chromium, Browser } from 'playwright';
 
 const IDLE_TIMEOUT_MS = 5 * 60 * 1000;
 const NAV_TIMEOUT_MS = 30_000;

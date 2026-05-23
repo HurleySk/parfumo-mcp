@@ -125,8 +125,18 @@ export function extractPerfumeDetails(
       middle.push(noteName);
     } else if (nt === 'b') {
       base.push(noteName);
+    } else if (nt === 'n') {
+      // Prominence-based: determine category from font size classes
+      const parent = $(el).parent();
+      if (parent.hasClass('notefont_1') || $(el).hasClass('notefont_1')) {
+        top.push(noteName);
+      } else if (parent.hasClass('notefont_3') || $(el).hasClass('notefont_3')) {
+        base.push(noteName);
+      } else {
+        // Default to middle for notefont_2 or unclassified
+        middle.push(noteName);
+      }
     }
-    // 'n' = prominence-based, skip categorization
   });
 
   const hasNotes = top.length > 0 || middle.length > 0 || base.length > 0;

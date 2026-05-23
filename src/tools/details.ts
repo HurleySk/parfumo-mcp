@@ -36,13 +36,18 @@ export async function getDetails(
   );
   const $ = cheerio.load(html);
 
-  const urlParts = targetUrl.split('/');
+  // Parse brand and name from the URL pathname segments.
+  // Typical path: /Perfumes/Brand_Name/Perfume_Name/...
+  const parsedUrl = new URL(targetUrl, BASE_URL);
+  const pathSegments = parsedUrl.pathname.replace(/\/+$/, '').split('/').filter(Boolean);
   const brand =
-    urlParts.length >= 5
-      ? decodeURIComponent(urlParts[4]).replace(/_/g, ' ')
-      : params.brand || '';
+    pathSegments.length >= 2
+      ? decodeURIComponent(pathSegments[1]).replace(/_/g, ' ')
+      : params.brand || 'Unknown';
   const rawName =
-    urlParts.length >= 6 ? decodeURIComponent(urlParts[5]) : params.name || '';
+    pathSegments.length >= 3
+      ? decodeURIComponent(pathSegments[2])
+      : params.name || 'Unknown';
   const name = rawName.replace(/_/g, ' ');
 
   const extracted = extractPerfumeDetails($);
