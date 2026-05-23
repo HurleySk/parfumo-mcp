@@ -1,0 +1,11 @@
+{
+  "name": "parfumo",
+  "version": "1.0.0",
+  "description": "Parfumo fragrance data tools - search, details, rankings, and similar fragrances via live scraping",
+  "author": { "name": "Samuel Hurley", "url": "https://github.com/HurleySk" },
+  "license": "MIT",
+  "homepage": "https://github.com/HurleySk/parfumo-mcp",
+  "repository": "https://github.com/HurleySk/parfumo-mcp",
+  "keywords": ["parfumo", "fragrance", "perfume", "mcp", "scraping"],
+  "mcpServers": "./.mcp.json"
+}
