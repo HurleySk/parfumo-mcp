@@ -1,4 +1,5 @@
 import * as cheerio from 'cheerio';
+import type { AnyNode } from 'domhandler';
 import type { SearchResult, PerfumeDetails, SimilarFragrance } from './types.js';
 
 /**
@@ -18,7 +19,7 @@ export function extractSearchResults(
     '.name:has(a[href*="/Perfumes/"])',
   ];
 
-  let items: cheerio.Cheerio<cheerio.Element> | null = null;
+  let items: cheerio.Cheerio<AnyNode> | null = null;
 
   for (const sel of selectors) {
     try {
